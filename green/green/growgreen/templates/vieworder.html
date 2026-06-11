@@ -1,0 +1,235 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+
+        <section class="header-title section-padding">
+            <div class="container">
+                <h2 class="title">Order Details</h2>
+                <span class="sub-title">Home /<span class="text-color">Order Details</span></span>
+            </div>
+        </section> <!-- header-title -->
+
+
+
+
+<br><br><br>
+ <style>
+    .cart-section {
+        background-color: #f2fff2; /* very light green background */
+        padding: 40px 0;
+    }
+
+    .cart-section h2 {
+        color: #2e7d32;
+        font-weight: bold;
+        font-size: 28px;
+    }
+
+    .cart-table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 128, 0, 0.1);
+    }
+
+    .cart-table th,
+    .cart-table td {
+        padding: 16px;
+        text-align: center;
+        border-bottom: 1px solid #e6f5e6;
+    }
+
+    .cart-header {
+        background-color: #d0f5d0;
+        color: #2d662d;
+    }
+
+    .cart-product-name h2 {
+        font-size: 16px;
+        margin: 0;
+        color: #4e944f;
+    }
+
+    .cart-btn {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: #4CAF50;
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        transition: background-color 0.3s ease;
+    }
+
+    .cart-btn i {
+        margin-right: 8px;
+    }
+
+    .cart-btn:hover {
+        background-color: #388e3c;
+    }
+
+    .table-outer {
+        overflow-x: auto;
+    }
+
+    @media (max-width: 768px) {
+        .cart-table th,
+        .cart-table td {
+            font-size: 14px;
+            padding: 10px;
+        }
+
+        .cart-section h2 {
+            font-size: 22px;
+        }
+
+        .cart-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+<section class="cart-section pb0">
+    <h2 align="center">Order Details</h2>
+    <br>
+    <div class="container">
+        <div class="cart-outer">
+            <div class="table-outer">
+                <table class="cart-table" id="dataTable">
+                    <thead class="cart-header">
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Plant Name</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orderitems %}
+                            <tr>
+                                <td><h2>{{ order.id }}</h2></td>
+                                <td><h2>{{ order.product.plant_name }}</h2></td>
+                                <td>{{ order.Quantity }}</td>
+                                <td>{{ order.product.plant_price }}</td>
+                                <td>{{ order.Price }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                    <button class="cart-btn" type="button" onclick="generateInvoice()"><i class="fa fa-download"></i>Generate Invoice        </button>
+
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    function generateInvoice() {
+const table = document.getElementById("dataTable");
+const excludedColumns = ["Status","Feedback","Complain"];
+
+let invoiceWindow = window.open("", "_blank");
+invoiceWindow.document.write(`
+<html>
+<head>
+    <title>Gardenia Invoice</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f8f8f8; }
+        .invoice-container { max-width: 700px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0px 0px 10px #ddd; }
+        .header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 2px solid #333; }
+        .company-info h2 { margin: 0; color: #333; }
+        .company-info p { margin: 2px 0; color: #555; font-size: 14px; }
+        .invoice-title { text-align: center; margin: 20px 0; font-size: 24px; font-weight: bold; color: #444; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; font-size: 14px; }
+        th { background-color: #4CAF50; color: white; }
+        .footer { margin-top: 20px; text-align: center; font-size: 14px; color: #777; }
+        .print-btn { margin-top: 15px; padding: 10px 20px; background: #4CAF50; color: white; border: none; font-size: 16px; cursor: pointer; border-radius: 5px; }
+        .print-btn:hover { background: #45a049; }
+        img { max-width: 100px; max-height: 80px; }
+    </style>
+</head>
+<body onload="window.print(); setTimeout(() => window.close(), 1000);">
+    <div class="invoice-container">
+        <div class="header">
+            <div class="company-info">
+                <h2>Gardenia</h2>
+                <p>123 Street Name, City</p>
+                <p>Email: tailorspoint@mycompany.com</p>
+            </div>
+            <img src="/static/assets/images/logo/logo.png" alt="Company Logo" style="max-height: 80px;">
+        </div>
+
+        <div class="invoice-title">Invoice</div>
+
+        <table>
+            <thead>
+                <tr>
+                    ${getFilteredHeaders(table, excludedColumns)}
+                </tr>
+            </thead>
+            <tbody>
+                ${getFilteredTableRows(table, excludedColumns)}
+            </tbody>
+        </table>
+
+        <div class="footer">
+            Thank you for your business! If you have any questions, please contact us at tailorspoint@mycompany.com
+        </div>
+    </div>
+</body>
+</html>
+`);
+invoiceWindow.document.close();
+}
+
+// Function to filter headers based on excluded columns
+function getFilteredHeaders(table, excludedColumns) {
+let headers = "";
+for (let i = 0; i < table.rows[0].cells.length; i++) {
+let header = table.rows[0].cells[i].textContent.trim();
+if (!excludedColumns.includes(header)) {
+    headers += `<th>${header}</th>`;
+}
+}
+return headers;
+}
+
+function getFilteredTableRows(table, excludedColumns) {
+let rows = "";
+for (let i = 1; i < table.rows.length; i++) { // Skip header row
+let rowData = "<tr>";
+for (let j = 0; j < table.rows[i].cells.length; j++) {
+    let header = table.rows[0].cells[j].textContent.trim();
+    if (!excludedColumns.includes(header)) {
+        const cell = table.rows[i].cells[j];
+        const img = cell.querySelector("img");
+        if (img) {
+            rowData += `<td><img src="${img.src}" alt="Image" /></td>`;
+        } else {
+            rowData += `<td>${cell.textContent}</td>`;
+        }
+    }
+}
+rowData += "</tr>";
+rows += rowData;
+}
+return rows;
+}
+
+    </script>
+
+
+<br><br>
+
+    {%endblock%}

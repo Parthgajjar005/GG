@@ -1,0 +1,384 @@
+{% extends "base.html" %}
+{% block main%}
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Service - GrowGreens</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            /* background-color: #2e7d32; */
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #a5d6a7;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2e7d32;
+        }
+
+        /* Form Styles */
+        .form-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2e7d32;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #2e7d32;
+            outline: none;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* File Upload */
+        .file-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            border: 2px dashed #a5d6a7;
+            border-radius: 8px;
+            background-color: #f8f8f8;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: #2e7d32;
+            background-color: #f0f0f0;
+        }
+
+        .file-upload i {
+            font-size: 2rem;
+            color: #2e7d32;
+            margin-bottom: 1rem;
+        }
+
+        .file-upload p {
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+
+        .file-upload small {
+            color: #999;
+        }
+
+        #file-name {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #2e7d32;
+            display: none;
+        }
+
+        /* Submit Button */
+        .btn {
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #1b5e20;
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        .alert {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+        }
+
+        .alert-error {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+        }
+
+        .alert-success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+        }
+
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background-color: #4caf50;
+            color: white;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            transform: translateX(150%);
+            transition: transform 0.3s ease-in-out;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    
+
+    <main class="container">
+        <h1 class="page-title">Add New Service</h1>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="form-container">
+            <form id="serviceForm" method="POST">
+                {% csrf_token %}
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="serviceName">Service Name</label>
+                        <input type="text" id="serviceName" name="service_name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="serviceCategory">Category</label>
+                        <select id="serviceCategory" name="service_category" class="form-control" required>
+                            <option value="">Select Category</option>
+                            <option value="gardening">Gardening</option>
+                            <option value="landscaping">Landscaping</option>
+                            <option value="plant-care">Plant Care</option>
+                            <option value="consultation">Consultation</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="serviceDescription">Description</label>
+                    <textarea id="serviceDescription" name="service_description" class="form-control" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="servicePrice">Price (Rs.)</label>
+                        <input type="number" id="servicePrice" name="service_price" class="form-control" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="serviceDuration">Duration (hours)</label>
+                        <input type="number" id="serviceDuration" name="service_duration" class="form-control" min="0.5" step="0.5" required>
+                    </div>
+                </div>
+
+                <!-- <div class="form-group">
+                    <label>Service Image</label>
+                    <div class="file-upload" id="fileUpload">
+                        <i>📁</i>
+                        <p>Click to upload image</p>
+                        <small>JPEG, PNG (Max 5MB)</small>
+                        <div id="file-name"></div>
+                    </div>
+                    <input type="file" id="serviceImage" accept="image/*" style="display: none;">
+                </div> -->
+
+                <!-- <div class="form-group">
+                    <label for="serviceTags">Tags (comma separated)</label>
+                    <input type="text" id="serviceTags" class="form-control" placeholder="e.g., organic, sustainable, indoor">
+                </div> -->
+
+                <button type="submit" class="btn btn-block">Add Service</button>
+            </form>
+        </div>
+    </main>
+
+    <div class="notification" id="notification">
+        Service added successfully!
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // File upload handling
+            const fileUpload = document.getElementById('fileUpload');
+            const fileInput = document.getElementById('serviceImage');
+            const fileName = document.getElementById('file-name');
+
+            fileUpload.addEventListener('click', function() {
+                fileInput.click();
+            });
+
+            fileInput.addEventListener('change', function() {
+                if (fileInput.files.length > 0) {
+                    const file = fileInput.files[0];
+                    if (file.size > 5 * 1024 * 1024) {
+                        alert('File size exceeds 5MB limit');
+                        fileInput.value = '';
+                        return;
+                    }
+                    fileName.textContent = `Selected: ${file.name}`;
+                    fileName.style.display = 'block';
+                } else {
+                    fileName.style.display = 'none';
+                }
+            });
+
+            // Form submission
+            const serviceForm = document.getElementById('serviceForm');
+            const notification = document.getElementById('notification');
+
+            serviceForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Here you would typically send the data to your server
+                // For demonstration, we'll just show a notification
+                
+                // Simulate form processing
+                setTimeout(() => {
+                    // Show notification
+                    notification.classList.add('show');
+                    
+                    // Hide notification after 3 seconds
+                    setTimeout(() => {
+                        notification.classList.remove('show');
+                    }, 3000);
+                    
+                    // Reset form
+                    serviceForm.reset();
+                    fileName.style.display = 'none';
+                }, 1000);
+            });
+
+            // Input validation
+            const servicePrice = document.getElementById('servicePrice');
+            servicePrice.addEventListener('input', function() {
+                if (this.value < 0) {
+                    this.value = 0;
+                }
+            });
+
+            const serviceDuration = document.getElementById('serviceDuration');
+            serviceDuration.addEventListener('input', function() {
+                if (this.value < 0.5) {
+                    this.value = 0.5;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+{% endblock %}

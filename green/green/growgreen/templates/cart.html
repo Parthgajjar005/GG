@@ -1,0 +1,177 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+
+
+
+
+        <section class="header-title section-padding">
+            <div class="container">
+                <h2 class="title">Cart</h2>
+                <span class="sub-title">Home /<span class="text-color">Cart</span></span>
+            </div>
+        </section> <!-- header-title -->
+
+
+<br><br>
+{%if cartdetails%}
+  <section class="cart-section sec-pad pb0">
+    <div class="container">
+        <!-- Cart Outer -->
+        <div class="cart-outer">
+            <div class="table-outer">
+                <table class="cart-table">
+                    <thead class="cart-header">
+                        <tr>
+                            <th class="prod-column">Product</th>
+                            <th>&nbsp;</th>
+                            <th>Quantity</th>
+                            <th>Availability</th>
+                            <th class="price">Price</th>
+                            <th>Total</th>
+                            <th>Remove</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in cartdetails %}
+                        <tr>
+                            <td colspan="2" class="prod-column">
+                                <div class="column-box">
+                                    <figure class="prod-thumb">
+                                        <a href="#"><img src="{{ item.product.plant_image.url }}" height="150px;" alt=""></a>
+                                    </figure>
+                                    <h3 class="prod-title padd-top-20">{{ item.product.plant_name }}</h3>
+                                </div>
+                            </td>
+                            <td class="qty">{{ item.Quantity }}</td>
+                            <td class="unit-price">
+                                <div class="available-info">
+                                    <span class="icon fa fa-check"></span> Item(s) Available Now
+                                </div>
+                            </td>
+                            <td class="price">₹{{ item.product.plant_price }}</td>
+                            <td class="sub-total">₹{{ item.total_price }}</td>
+                            <td class="remove">
+                                <a href="{% url 'removefromcart' item.id %}" class="remove-btn">
+                                    <span class="fa fa-trash-o"></span> Remove
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="row mt-5">
+                <!-- Total Amount -->
+                <div class="col-md-6">
+                    <h4>Total Amount</h4>
+                    <p class="fs-4 text-primary">₹{{ total_price2 }}</p>
+                </div>
+            </div>
+
+            <!-- Online Payment -->
+            <div class="row mt-4">
+                <div class="col-md-12">
+                    <h4 class="mb-3">Online Payment</h4>
+                    <div class="card shadow p-4">
+                        {% if cartdetails %}
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fa fa-credit-card"></i> Pay Now
+                                </button>
+                            </div>
+                        </form>
+                        {% else %}
+                        <p class="text-muted text-center">Your cart is empty. Start shopping now!</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offline Payment -->
+            <div class="row mt-4">
+                <div class="col-md-12">
+                    <h4 class="mb-3">Offline Payment</h4>
+                    <div class="card shadow p-4">
+                        {% if cartdetails %}
+                        <form method="POST" action="{% url 'offline_payment' %}">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Address</label>
+                            <textarea
+                                id="address"
+                                name="address"
+                                class="form-control"
+                                rows="3"
+                                placeholder="Enter your address"
+                                required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reference" class="form-label">Reference</label>
+                            <input
+                                type="text"
+                                id="reference"
+                                name="reference"
+                                class="form-control"
+                                placeholder="Enter reference details"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="remark" class="form-label">Remarks (Optional)</label>
+                            <textarea
+                                id="remark"
+                                name="remark"
+                                class="form-control"
+                                rows="2"
+                                placeholder="Any additional remarks"></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-secondary">
+                                <i class="fa fa-paper-plane"></i> Submit Offline Payment
+                            </button>
+                        </div>
+                    </form>
+                        {% else %}
+                        <p class="text-muted text-center">Your cart is empty. Start shopping now!</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <p align="center">No items available in the cart right now.</p>
+        {% endif %}
+        <br><br>
+        <!-- Razorpay Payment Script -->
+        {% if razorpay_payment %}
+        <form method="POST" action="{% url 'payment_status' %}">
+            {% csrf_token %}
+            <script
+                src="https://checkout.razorpay.com/v1/checkout.js"
+                data-key="rzp_test_VQhEfe2NCXbbwI"
+                data-amount="{{ razorpay_payment.amount }}"
+                data-currency="INR"
+                data-order_id="{{ razorpay_payment.order_id }}"
+                data-buttontext="Pay with Razorpay"
+                data-name="Arc"
+                data-description="A Wild Sheep Chase is the third novel by Japanese author Haruki Murakami"
+                data-image="https://example.com/your_logo.jpg"
+                data-prefill.name="{{ razorpay_payment.name }}"
+                data-prefill.email="gaurav.kumar@example.com"
+                data-theme.color="#F37254"
+            ></script>
+            <input type="hidden" custom="Hidden Element" name="hidden" />
+        </form>
+        {% endif %}
+    </div>
+</section>
+
+		<!-- End Cart Area -->
+	{%endblock%}

@@ -1,0 +1,94 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+
+   <section class="header-title section-padding">
+            <div class="container">
+                <h2 class="title">Gardener's Services</h2>
+                <span class="sub-title">Home /<span class="text-color">Gardener's Services</span></span>
+            </div>
+        </section> <!-- header-title -->
+
+
+
+<br><br><br>
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+         <div class="row mb-4">
+                <div class="col-md-4 text-left">
+                    <img src="{{gardener.gardener_photo.url}}" alt="Gardener's Image" class="img-thumbnail" style="max-height: 200px;">
+                </div>
+                <div class="col-md-8">
+                    <h2 class="fw-bold">{{ gardener.user.name }}</h2>
+                    <p><strong>Location:</strong> {{ gardener.address }}</p>
+<!--                    <p><strong>Price Per Day:</strong> ₹{{ gardener.price_per_day }}</p>-->
+                    <p><strong>Experience:</strong> {{ gardener.experience }} years</p>
+                    <p><strong>Skill:</strong> {{ gardener.skills }} years</p>
+                    <p><strong>Rating:</strong>
+                        <span class="badge bg-warning text-dark">{{ gardener.rating }} ★</span>
+                    </p>
+                </div>
+            </div>
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+
+                <!-- Services -->
+                <h3>Services</h3>
+                {% if services %}
+                    <div class="row">
+                        {% for service in services %}
+                        <div class="col-md-4">
+                            <div class="card mb-3">
+                                <div class="card-body">
+<!--                                    <figure class="service-image">-->
+<!--                                        <img src="{{ service.image1.url }}" alt="{{ service.service_name }}" class="img-fluid">-->
+<!--                                    </figure>-->
+                                    <h5 class="card-title">{{ service.service_name }}</h5>
+                                    <p><strong>Cost:</strong> ₹{{ service.service_price }}</p>
+                                    <p>{{ service.description }}</p>
+                                    <div>
+                                        <!-- Changed name to "services" so multiple checkboxes can be selected -->
+                                        <input type="checkbox" name="services" value="{{ service.id }}"> Select
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p>No services available.</p>
+                {% endif %}
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">Pay Now</button>
+                </div>
+            </form>
+
+            {% if razorpay_payment %}
+                <form method="POST" action="{% url 'pay_status' %}" class="mt-4">
+                    {% csrf_token %}
+                    <script
+                        src="https://checkout.razorpay.com/v1/checkout.js"
+                        data-key="{{ razorpay_payment.key }}"
+                        data-amount="{{ razorpay_payment.amount }}"
+                        data-currency="INR"
+                        data-order_id="{{ razorpay_payment.order_id }}"
+                        data-buttontext="Pay with Razorpay"
+                        data-name="Gardening Services"
+                        data-description="Complete your payment"
+                        data-theme.color="#F37254"
+                    ></script>
+                    <input type="hidden" name="hidden" />
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<br><br>
+
+    {%endblock%}

@@ -1,0 +1,133 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+
+
+<section class="header-title section-padding">
+            <div class="container">
+                <h2 class="title">Gardener Booking</h2>
+                <span class="sub-title">Home /<span class="text-color">Gardener Booking</span></span>
+            </div>
+        </section> <!-- header-title -->
+
+
+
+<br><br><br>
+   <style>
+    .cart-section {
+        background-color: #f4fff4; /* Light greenish background */
+        padding: 40px 0;
+    }
+
+    .cart-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 128, 0, 0.1);
+    }
+
+    .cart-table th, .cart-table td {
+        text-align: center;
+        padding: 15px;
+        border-bottom: 1px solid #e6f5e6;
+    }
+
+    .cart-header {
+        background-color: #d0f5d0; /* soft green */
+        color: #2d662d;
+        font-weight: bold;
+    }
+
+    .prod-title {
+        font-size: 16px;
+        color: #2d662d;
+    }
+
+    .btn-success {
+        background-color: #4CAF50;
+        border: none;
+        padding: 8px 15px;
+        color: white;
+        border-radius: 6px;
+        font-size: 14px;
+        text-decoration: none;
+        transition: background-color 0.3s;
+    }
+
+    .btn-success:hover {
+        background-color: #3e8e41;
+    }
+
+    .table-outer {
+        overflow-x: auto;
+    }
+
+    @media (max-width: 768px) {
+        .cart-table th, .cart-table td {
+            padding: 10px;
+            font-size: 14px;
+        }
+    }
+</style>
+<section class="cart-section pb0">
+    <div class="container">
+        <!--Cart Outer-->
+        <div class="cart-outer">
+            <div class="table-outer">
+                <table class="cart-table">
+                    <thead class="cart-header">
+                        <tr>
+                            <th class="cart-product-name">User</th>
+                            <th class="cart-product-name">Gardener</th>
+                            <th>Services</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for order in paymentdetails %}
+                        <tr>
+                            <td>
+                                <div class="column-box">
+                                    <h2>{{ order.user }}</h2>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="column-box">
+                                    <h2 class="prod-title padd-top-20">{{ order.gardener.usernamename }}</h2>
+                                </div>
+                            </td>
+                            <td class="qty">
+                                <!-- Loop through the services in the ManyToManyField -->
+                                {% for service in order.service.all %}
+                                    <span>{{ service.service_name }}</span>{% if not forloop.last %}, {% endif %}
+                                {% empty %}
+                                    <span>No services selected</span>
+                                {% endfor %}
+                            </td>
+                            <td class="qty">
+                                {{ order.total_price }}
+                            </td>
+                            <td class="qty">
+                                {{ order.status }}
+                            </td>
+                            <td class="qty">
+                                {{ order.created_at }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<br><br>
+
+    {%endblock%}

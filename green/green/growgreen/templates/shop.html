@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+
+{% block main %}
+
+<style>
+    /* Ensure spacing between plant images */
+    .product-wrapper {
+        margin: 20px 0; /* Vertical spacing */
+        padding: 10px; /* Inner padding for content */
+        box-sizing: border-box; /* Prevent padding from affecting size */
+        transition: transform 0.3s ease; /* Smooth hover effect */
+        background-color: #fff; /* White background for clarity */
+        border: 1px solid #eee; /* Subtle border */
+    }
+    .col-md-4 {
+        padding: 0 20px; /* Horizontal spacing between columns */
+        margin-bottom: 20px; /* Extra vertical spacing */
+    }
+    .product-wrapper:hover {
+        transform: translateY(-5px); /* Slight lift on hover */
+    }
+    .product-detail {
+        text-align: center; /* Center-align product details */
+        padding: 15px 0; /* Padding for product details */
+    }
+    .product-detail h5 {
+        margin: 10px 0; /* Space around plant name */
+        font-size: 1.2em; /* Slightly larger font */
+    }
+    .product-detail .description {
+        font-size: 0.9em; /* Smaller font for description */
+        color: #555; /* Gray color */
+        margin: 10px 0; /* Space around description */
+    }
+    .product-detail .use {
+        font-size: 0.85em; /* Smaller font for use */
+        color: #777; /* Lighter gray */
+        margin-bottom: 10px; /* Space below use */
+    }
+    .price {
+        color: #2ecc71; /* Green color for price */
+        font-weight: bold;
+        font-size: 1.1em;
+    }
+    .cart {
+        display: inline-block;
+        margin: 10px 0;
+        color: #3498db; /* Blue color for cart link */
+        cursor: pointer;
+    }
+    .cart:hover {
+        color: #2980b9; /* Darker blue on hover */
+    }
+    .img{
+        width: 100%; /* Responsive image width */
+        height: 400px; /* Fixed height */
+        object-fit: cover; /* Ensure images fit nicely */
+        display: block; /* Remove inline spacing */
+    }
+    .row {
+        display: flex;
+        flex-wrap: wrap; /* Ensure proper wrapping */
+        margin: 0 -20px; /* Offset column padding */
+    }
+    /* Ensure no external overlays interfere */
+    body, html {
+        position: relative;
+        z-index: 1;
+    }
+    .container, .shop-section {
+        z-index: 2;
+    }
+</style>
+
+<section class="header-title section-padding">
+    <div class="container">
+        <h2 class="title">Plants</h2>
+        <span class="sub-title">Home /<span class="text-color">Plants</span></span>
+    </div>
+</section> <!-- header-title -->
+
+<section class="shop-section section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="left-bar">
+                    <div class="wrapper-contant">
+                        <h4>CATEGORY</h4>
+                        <ul>
+                            <li>Indoor Plants <span class="pull-right"><i class="fa fa-caret-right" aria-hidden="true"></i></span></li>
+                            <li>Outdoor Plants <span class="pull-right"><i class="fa fa-caret-right" aria-hidden="true"></i></span></li>
+                            <li>Succulents <span class="pull-right"><i class="fa fa-caret-right" aria-hidden="true"></i></span></li>
+                            <li>Flowering Plants <span class="pull-right"><i class="fa fa-caret-right" aria-hidden="true"></i></span></li>
+                            <li>Ferns <span class="pull-right"><i class="fa fa-caret-right" aria-hidden="true"></i></span></li>
+                            <li>Others <span class="pull-right"><i class="fa fa-caret-right" aria-hidden="true"></i></span></li>
+                        </ul>
+                    </div>
+
+                    <div class="wrapper-contant">
+                        <h4>FILTER BY PRICE</h4>
+                        <!-- Add price filter UI here if needed -->
+                    </div>
+
+                    <div class="wrapper-contant">
+                        <h4>BY BRANDS</h4>
+                        <ul>
+                            <li>GreenLeaf <span class="pull-right">(20)</span></li>
+                            <li>Botanica <span class="pull-right">(16)</span></li>
+                            <li>PlantHaven <span class="pull-right">(28)</span></li>
+                            <li>NatureNest <span class="pull-right">(45)</span></li>
+                            <li>Bloomify <span class="pull-right">(12)</span></li>
+                            <li>GrowEasy <span class="pull-right">(33)</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="wrapper-contant last-content">
+                        <h4>BY SIZE</h4>
+                        <ul>
+                            <li>X - Small <span class="pull-right">(20)</span></li>
+                            <li>Small <span class="pull-right">(65)</span></li>
+                            <li>Medium <span class="pull-right">(87)</span></li>
+                            <li>Large <span class="pull-right">(30)</span></li>
+                        </ul>
+                    </div>
+                </div> <!-- left-bar -->
+            </div>
+
+            <div class="col-md-9">
+                <div class="right-bar">
+                    <div class="product-selection">
+                        <div class="row">
+                            {% for plant in plants %}
+                            <div class="col-md-4 col-sm-6">
+                                <div class="product-wrapper">
+                                    <a href="/single/{{plant.id}}"><img class="img" src="/media/{{plant.plant_image|default:'plants/placeholder.jpg'}}" alt="{{plant.plant_name}}"></a>
+                                    <div class="product-detail">
+                                        <a href="/single/{{plant.id}}">
+                                            <h5>{{plant.plant_name}}</h5>
+                                            <div class="description">{{plant.description|default:"A beautiful plant for your home."}}</div>
+                                            <div class="use">{{plant.use|default:"Decorative and air-purifying."}}</div>
+                                            <span class="cart"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Add to cart</span>
+                                            <div class="price">₹{{plant.plant_price}}</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+
+                            <!-- Indian household plants -->
+<!--                            <div class="col-md-4 col-sm-6">-->
+<!--                                <div class="product-wrapper">-->
+<!--                                    <a href="/single/201"><img src="/static/assets/images/plants/" alt="Tulsi"></a>-->
+<!--                                    <div class="product-detail">-->
+<!--                                        <a href="/single/201">-->
+<!--                                            <h5>Tulsi (Holy Basil)</h5>-->
+<!--                                            <div class="description">A sacred plant with green, aromatic leaves, often grown in courtyards. Easy to maintain with regular watering.</div>-->
+<!--                                            <div class="use">Medicinal (boosts immunity, relieves stress), religious significance.</div>-->
+<!--                                            <span class="cart"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Add to cart</span>-->
+<!--                                            <div class="price">₹250</div>-->
+<!--                                        </a>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                            <div class="col-md-4 col-sm-6">-->
+<!--                                <div class="product-wrapper">-->
+<!--                                    <a href="/single/202"><img src="/static/assets/images/plants/money_plant.jpg" alt="Money Plant"></a>-->
+<!--                                    <div class="product-detail">-->
+<!--                                        <a href="/single/202">-->
+<!--                                            <h5>Money Plant</h5>-->
+<!--                                            <div class="description">Heart-shaped green leaves, thrives in indirect light. Can grow in water or soil.</div>-->
+<!--                                            <div class="use">Decorative, believed to bring prosperity, air-purifying.</div>-->
+<!--                                            <span class="cart"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Add to cart</span>-->
+<!--                                            <div class="price">₹200</div>-->
+<!--                                        </a>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                            <div class="col-md-4 col-sm-6">-->
+<!--                                <div class="product-wrapper">-->
+<!--                                    <a href="/single/203"><img src="/static/assets/images/plants/aloe_vera.jpg" alt="Aloe Vera"></a>-->
+<!--                                    <div class="product-detail">-->
+<!--                                        <a href="/single/203">-->
+<!--                                            <h5>Aloe Vera</h5>-->
+<!--                                            <div class="description">Fleshy green leaves with gel inside, prefers bright light and minimal watering.</div>-->
+<!--                                            <div class="use">Medicinal (skin care, burns, digestion), low maintenance.</div>-->
+<!--                                            <span class="cart"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Add to cart</span>-->
+<!--                                            <div class="price">₹300</div>-->
+<!--                                        </a>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                            <div class="col-md-4 col-sm-6">-->
+<!--                                <div class="product-wrapper">-->
+<!--                                    <a href="/single/204"><img src="/static/assets/images/plants/curry_leaf.jpg" alt="Curry Leaf"></a>-->
+<!--                                    <div class="product-detail">-->
+<!--                                        <a href="/single/204">-->
+<!--                                            <h5>Curry Leaf</h5>-->
+<!--                                            <div class="description">Small, aromatic green leaves, grows well in warm climates. Needs regular pruning.</div>-->
+<!--                                            <div class="use">Culinary (flavoring dishes), medicinal (hair health, digestion).</div>-->
+<!--                                            <span class="cart"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Add to cart</span>-->
+<!--                                            <div class="price">₹350</div>-->
+<!--                                        </a>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                            <div class="col-md-4 col-sm-6">-->
+<!--                                <div class="product-wrapper">-->
+<!--                                    <a href="/single/205"><img src="/static/assets/images/plants/hibiscus.jpg" alt="Hibiscus"></a>-->
+<!--                                    <div class="product-detail">-->
+<!--                                        <a href="/single/205">-->
+<!--                                            <h5>Hibiscus</h5>-->
+<!--                                            <div class="description">Vibrant red or pink flowers with glossy leaves, thrives in full sun.</div>-->
+<!--                                            <div class="use">Ornamental, medicinal (hair care, tea), religious offerings.</div>-->
+<!--                                            <span class="cart"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Add to cart</span>-->
+<!--                                            <div class="price">₹400</div>-->
+<!--                                        </a>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                            <div class="col-md-4 col-sm-6">-->
+<!--                                <div class="product-wrapper">-->
+<!--                                    <a href="/single/206"><img src="/static/assets/images/plants/jasmine.jpg" alt="Jasmine"></a>-->
+<!--                                    <div class="product-detail">-->
+<!--                                        <a href="/single/206">-->
+<!--                                            <h5>Jasmine</h5>-->
+<!--                                            <div class="description">Fragrant white flowers, ideal for balconies. Needs well-drained soil.</div>-->
+<!--                                            <div class="use">Ornamental, fragrance, religious ceremonies.</div>-->
+<!--                                            <span class="cart"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Add to cart</span>-->
+<!--                                            <div class="price">₹350</div>-->
+<!--                                        </a>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                            <div class="col-md-4 col-sm-6">-->
+<!--                                <div class="product-wrapper">-->
+<!--                                    <a href="/single/207"><img src="/static/assets/images/plants/snake_plant.jpg" alt="Snake Plant"></a>-->
+<!--                                    <div class="product-detail">-->
+<!--                                        <a href="/single/207">-->
+<!--                                            <h5>Snake Plant</h5>-->
+<!--                                            <div class="description">Long, upright green leaves with variegated patterns, very hardy.</div>-->
+<!--                                            <div class="use">Air-purifying, low maintenance, decorative.</div>-->
+<!--                                            <span class="cart"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Add to cart</span>-->
+<!--                                            <div class="price">₹500</div>-->
+<!--                                        </a>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div> &lt;!&ndash; product-selection &ndash;&gt;-->
+<!--                </div> &lt;!&ndash; righ-->
+               
+            </div>
+        </div>
+    </div>
+</section> <!-- shop-page -->
+
+{% endblock %}

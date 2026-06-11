@@ -1,0 +1,47 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+
+
+   <section class="header-title section-padding">
+            <div class="container">
+                <h2 class="title">All Gardeners</h2>
+                <span class="sub-title">Home /<span class="text-color">All Gardeners</span></span>
+            </div>
+        </section> <!-- header-title -->
+
+
+
+
+<section class="sec-pad team-wrapper">
+    <div class="container">
+        <div class="sec-title semi text-center">
+            <h2><span class="black-color-text">Our</span> <span class="base-color-text">Landshapers</span></h2>
+        </div><!-- /.sec-title-->
+        <div class="row">
+            {%for i in allgardeners%}
+            <div class="col-md-3">
+                <div class="single-team-member wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
+                    <div class="img-box">
+                        <img src="{{i.gardener_photo.url}}" width="270px" height="250px" alt="Awesome Image"/>
+                    </div><!-- /.img-box -->
+                    <a href="#" class="thm-btn">{{i.user.username}}</a>
+                    <h3>Address : {{i.address}}</h3>
+                    <h3>Experience : {{i.experience}}</h3>
+					{%if request.session.login_id%}
+					<a href="/gardener_services/{{ i.id }}" class="btn btn-success">View Detail</a>
+					{%else%}
+					<a href="/login" class="btn btn-success">View Detail</a>
+					{%endif%}
+                </div><!-- /.single-team-member -->
+            </div><!-- /.col-md-3 -->
+            {%endfor%}
+        </div><!-- /.row -->
+    </div><!-- /.container -->
+</section><!-- /.sec-pad -->
+
+
+
+{%endblock%}

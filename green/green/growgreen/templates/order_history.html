@@ -1,0 +1,111 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+
+      <section class="header-title section-padding">
+            <div class="container">
+                <h2 class="title">Order History</h2>
+                <span class="sub-title">Home /<span class="text-color">Order History</span></span>
+            </div>
+        </section> <!-- header-title -->
+
+
+
+
+<br><br><br>
+   <style>
+    .cart-section {
+        background-color: #f4fff4; /* Light greenish background */
+        padding: 40px 0;
+    }
+
+    .cart-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 128, 0, 0.1);
+    }
+
+    .cart-table th, .cart-table td {
+        text-align: center;
+        padding: 15px;
+        border-bottom: 1px solid #e6f5e6;
+    }
+
+    .cart-header {
+        background-color: #d0f5d0; /* soft green */
+        color: #2d662d;
+        font-weight: bold;
+    }
+
+    .prod-title {
+        font-size: 16px;
+        color: #2d662d;
+    }
+
+    .btn-success {
+        background-color: #4CAF50;
+        border: none;
+        padding: 8px 15px;
+        color: white;
+        border-radius: 6px;
+        font-size: 14px;
+        text-decoration: none;
+        transition: background-color 0.3s;
+    }
+
+    .btn-success:hover {
+        background-color: #3e8e41;
+    }
+
+    .table-outer {
+        overflow-x: auto;
+    }
+
+    @media (max-width: 768px) {
+        .cart-table th, .cart-table td {
+            padding: 10px;
+            font-size: 14px;
+        }
+    }
+</style>
+
+<section class="cart-section">
+    <div class="container">
+        <div class="cart-outer">
+            <div class="table-outer">
+                <table class="cart-table">
+                    <thead class="cart-header">
+                        <tr>
+                            <th>User</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+                            <th>View Order</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orderdetails %}
+                            <tr>
+                                <td><strong class="prod-title">{{ order.user }}</strong></td>
+                                <td>{{ order.amount }}</td>
+                                <td>{{ order.status }}</td>
+                                <td>{{ order.timestamp }}</td>
+                                <td><a href="/vieworder/{{order.id}}" class="btn-success">View Order</a></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<br><br>
+
+    {%endblock%}

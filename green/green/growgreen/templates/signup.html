@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GrowGreens - Sign Up</title>
+    <link href="static/assets/images/favicon.png" rel="shortcut icon" type="image/png">
+    <link href="static/assets/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="static/assets/css/animate.min.css" rel="stylesheet" type="text/css">
+    <link href="static/assets/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link href="static/assets/owl-carrosel/owl.carousel.min.css" rel="stylesheet" type="text/css">
+    <link href="static/assets/owl-carrosel/owl.theme.default.min.css" rel="stylesheet" type="text/css">
+    <link href="static/assets/css/offcanvas-menu.css" rel="stylesheet" type="text/css">
+    <link href="static/assets/css/style.css" rel="stylesheet" type="text/css">
+    {% load static %}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Enable scrolling for long forms */
+        body {
+            background: #eaf4e3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh; /* Ensure full height */
+            overflow-y: auto; /* Enable scrolling */
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+            max-height: 90vh; /* Limit height */
+            overflow-y: auto; /* Enable scrolling inside container */
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #2d6a4f;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #2d6a4f;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1b4332;
+        }
+
+        p {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        a {
+            color: #2d6a4f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .messages {
+    text-align: center;
+    margin-bottom: 15px;
+        }
+
+        .messages p {
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        /* .neha{
+            display: inline-block;
+            color: #f8d7da;
+            border: 2px solid black;
+            margin-top: 560px;
+            margin-right: 500px;
+        } */
+        .input-group{
+            width:100%;
+        }
+
+    </style>
+</head>
+<body>
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <p class="{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+
+    <div class="container">
+        <h2>Sign Up</h2>
+        <form method="POST" action="insert" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="input-group">
+                <input type="text" name="name" id="name" placeholder="Full Name" required>
+            </div>
+            <div class="input-group">
+                <input type="email" name="email" id="email" placeholder="Email" required>
+            </div>
+            <div class="input-group">
+                <input type="text" name="phone" id="phone" placeholder="Phone Number" required>
+            </div>
+            <div class="input-group">
+                <input type="password" name="password" id="password" placeholder="Password" required>
+            </div>
+            <div class="input-group">
+                <input type="password" name="confirm-password" id="confirm-password" placeholder="Confirm Password" required>
+            </div>
+            <div class="input-group">
+                <select id="usertype" name="user_type" required>
+                    <!-- <option value="">Select User Type</option> -->
+                    <option value="User">User</option>
+                    <option value="Gardener">Gardener</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <input type="text" name="address" id="address" placeholder="Address" required>
+            </div>
+
+            <!-- Gardener-Specific Fields -->
+            <div id="gardener-fields" style="display: none;">
+                <div class="input-group">
+                    <input type="text" name="experience" id="experience" placeholder="Experience (Years)">
+                </div>
+                <div class="input-group">
+                    <input type="text" name="skills" id="skills" placeholder="Skills (Comma-separated)">
+                </div>
+                <div class="input-group">
+                    <input type="text" name="availability" id="availability" placeholder="Availability (Days & Hours)">
+                </div>
+                <div class="input-group">
+                    <input type="file" name="profile_photo" id="profile-photo" accept="image/*">
+                </div>
+            </div>
+
+            <button type="submit" name="signup">Sign Up</button>
+            <p>Already have an account? <a href="login">Login</a></p>
+            <p><a href="index" style="display: block; margin-top: 10px;">← Back to Home</a></p>
+            <!-- <p class="neha"><a href="index" style="display: block; margin-top: 10px;">← Back to Home</a></p> -->
+        </form>
+    </div>
+    <!-- <p class="neha"><a href="index" style="display: block; margin-top: 10px;">← Back to Home</a></p> -->
+
+    <script>
+        document.getElementById("usertype").addEventListener("change", function () {
+            let usertype = this.value;
+            let gardenerFields = document.getElementById("gardener-fields");
+
+            if (usertype === "Gardener") {
+                gardenerFields.style.display = "block";
+            } else {
+                gardenerFields.style.display = "none";
+            }
+        });
+    </script>
+
+</body>
+</html>
